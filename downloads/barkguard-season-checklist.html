@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bark Beetle Season Preparation Checklist | BarkGuard</title>
+  <meta name="description" content="Practical field preparation checklist for European foresters and estate managers planning an early-detection drone box deployment.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-tint: #F2F5F3;
+      --green-deep: #183526;
+      --green-mid: #2B503B;
+      --brown-bark: #4E3320;
+      --ochre-text: #6B3C14;
+      --ink: #18201B;
+      --ink-muted: #445149;
+      --rule: #D4DCD6;
+      --font-serif: "Source Serif 4", Georgia, serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      width: min(820px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .back-link {
+      color: var(--green-deep);
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .print-btn {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border: 1px solid var(--green-deep);
+      border-radius: 4px;
+      background: var(--green-deep);
+      color: var(--bg-paper);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: var(--green-mid);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .intro {
+      color: var(--ink-muted);
+      margin: 0 0 2rem;
+      max-width: 64ch;
+    }
+
+    .checklist-card {
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--bg-tint);
+    }
+
+    .checklist-card h2 {
+      font-size: 1.35rem;
+      color: var(--green-deep);
+      margin-bottom: 0.9rem;
+    }
+
+    .items {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .items li:first-child {
+      border-top: 0;
+    }
+
+    .box-mark {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin-top: 0.25rem;
+      border: 1.5px solid var(--brown-bark);
+      border-radius: 2px;
+      background: var(--bg-paper);
+    }
+
+    .note-box {
+      padding: 1.5rem 1.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--bg-paper);
+    }
+
+    .note-box h2 {
+      font-size: 1.25rem;
+      color: var(--brown-bark);
+      margin-bottom: 0.55rem;
+    }
+
+    .note-box p {
+      margin: 0 0 1rem;
+      color: var(--ink-muted);
+    }
+
+    .note-box a {
+      color: var(--ochre-text);
+      font-weight: 600;
+    }
+
+    @media print {
+      .topbar .print-btn,
+      .back-link {
+        display: none;
+      }
+      .wrap {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">&larr; Back to BarkGuard</a>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <h1>Bark Beetle Early-Detection &amp; Pilot Preparation Checklist</h1>
+    <p class="intro">
+      Use this short operational checklist before booking a BarkGuard ship-and-return drone box for spruce stands, botanical collections, or priority tree estates.
+    </p>
+
+    <section class="checklist-card" aria-labelledby="prep-1">
+      <h2 id="prep-1">1. Pre-Season Stand Selection</h2>
+      <ul class="items">
+        <li><span class="box-mark" aria-hidden="true"></span><span>Identify high-priority spruce stands, sun-exposed forest edges, and recent windthrow pockets before beetle flight peaks.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Note tree estates, specimen trees, or boundary stands bordering infested neighboring lots.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Schedule the scan window early enough to intervene up to two weeks before visible needle discoloration appears.</span></li>
+      </ul>
+    </section>
+
+    <section class="checklist-card" aria-labelledby="prep-2">
+      <h2 id="prep-2">2. Site Access &amp; Clearing Check</h2>
+      <ul class="items">
+        <li><span class="box-mark" aria-hidden="true"></span><span>Confirm a flat clearing, forest road junction, or trailhead where the drone transport box can be opened safely on the ground.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Verify passable vehicle delivery access to the forest office, estate yard, or designated drop-off point.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Brief local staff on the two-step flight profile: sky drones above the canopy and lower drones operating along trunks at roughly two meters height.</span></li>
+      </ul>
+    </section>
+
+    <section class="checklist-card" aria-labelledby="prep-3">
+      <h2 id="prep-3">3. Booking, Scan &amp; Box Return Logistics</h2>
+      <ul class="items">
+        <li><span class="box-mark" aria-hidden="true"></span><span>Reserve seasonal dates in advance so fleet rotation stays aligned with peak regional beetle activity without delays.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Review flagged tree locations from the canopy stress and trunk pheromone scan to prioritize targeted field follow-up.</span></li>
+        <li><span class="box-mark" aria-hidden="true"></span><span>Return all drones to their protective slots in the case and ship the box back on the agreed return date.</span></li>
+      </ul>
+    </section>
+
+    <section class="note-box" aria-labelledby="prep-4">
+      <h2 id="prep-4">Ready to plan a pilot box?</h2>
+      <p>
+        Our forestry team helps you set stand scope, seasonal booking dates, and return logistics. Maintenance, 24/7 AI field guidance, and human expert support are included.
+      </p>
+      <a href="../index.html#pilot">Open the Pilot Box Inquiry Form</a>
+    </section>
+  </main>
+</body>
+</html>

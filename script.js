@@ -1,10 +1,37 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initReferralTracking();
   initNavigation();
   initScrollSpy();
   initVideoPlate();
   initDiagramTabs();
-  initPilotForm();
+  initPlanSelection();
+  initFaqTracking();
+  initShareBar();
+  initPilotFunnel();
 });
+
+function trackEvent(name, props = {}) {
+  if (window.posthog && typeof window.posthog.capture === "function") {
+    window.posthog.capture(name, props);
+  }
+  if (Array.isArray(window._paq)) {
+    window._paq.push(["trackEvent", "BarkGuard", name, JSON.stringify(props)]);
+  }
+}
+
+function initReferralTracking() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get("ref");
+  if (ref) {
+    trackEvent("referral_landing", { ref });
+  }
+  const checklistLink = document.getElementById("lead-magnet-link");
+  if (checklistLink) {
+    checklistLink.addEventListener("click", () => {
+      trackEvent("lead_magnet_open", { asset: "season-checklist" });
+    });
+  }
+}
 
 function initNavigation() {
   const toggle = document.querySelector(".menu-toggle");
@@ -102,6 +129,7 @@ function initVideoPlate() {
     video.currentTime = 0;
     const playPromise = video.play();
     playBtn.classList.add("is-hidden");
+    trackEvent("video_play", { media: "field-film" });
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {
         playBtn.classList.remove("is-hidden");
@@ -113,6 +141,7 @@ function initVideoPlate() {
     video.controls = false;
     video.load();
     playBtn.classList.remove("is-hidden");
+    trackEvent("video_complete", { media: "field-film" });
   });
 
   video.addEventListener("error", () => {
@@ -179,6 +208,7 @@ function initDiagramTabs() {
     specRatio.textContent = info.ratio;
     specSignal.textContent = info.signal;
     specLead.textContent = info.lead;
+    trackEvent("diagram_tab", { view });
   };
 
   tabs.forEach((tab, index) => {
@@ -199,6 +229,102 @@ function initDiagramTabs() {
   });
 }
 
+function initPlanSelection() {
+  const buttons = document.querySelectorAll("[data-select-plan]");
+  const planSelect = document.getElementById("pilot-plan");
+  const pilotSection = document.getElementById("pilot");
+  const step1 = document.getElementById("funnel-step-1");
+  const step2 = document.getElementById("funnel-step-2");
+  const progress = document.getElementById("funnel-progress");
+  const form = document.getElementById("pilot-form");
+  const confirmation = document.getElementById("pilot-confirmation");
+
+  if (!buttons.length || !planSelect) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.selectPlan;
+      planSelect.value = plan;
+      planSelect.setAttribute("aria-invalid", "false");
+      const errorPlan = document.getElementById("error-plan");
+      if (errorPlan) errorPlan.textContent = "";
+
+      if (confirmation && form) {
+        confirmation.hidden = true;
+        form.hidden = false;
+      }
+      if (step1 && step2 && progress) {
+        step1.hidden = false;
+        step2.hidden = true;
+        progress.textContent = "Step 1 of 2: Stand profile & rental fit";
+      }
+
+      trackEvent("plan_select", { plan });
+      if (pilotSection) {
+        pilotSection.scrollIntoView({ behavior: "smooth" });
+      }
+      setTimeout(() => {
+        const orgSelect = document.getElementById("pilot-org");
+        if (orgSelect) orgSelect.focus({ preventScroll: true });
+      }, 250);
+    });
+  });
+}
+
+function initFaqTracking() {
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (item.open) {
+        const title = item.querySelector("summary span");
+        trackEvent("faq_open", { question: title ? title.textContent.trim() : "" });
+      }
+    });
+  });
+}
+
+function initShareBar() {
+  const copyBtn = document.getElementById("share-copy-btn");
+  const emailBtn = document.getElementById("share-email-btn");
+  const status = document.getElementById("share-status");
+  if (!copyBtn && !emailBtn) return;
+
+  const getShareUrl = () => {
+    const url = new URL(window.location.href);
+    url.hash = "";
+    url.searchParams.set("ref", "colleague");
+    return url.toString();
+  };
+
+  if (emailBtn) {
+    const shareUrl = getShareUrl();
+    const subject = "BarkGuard: Early Bark Beetle Detection Drone Box";
+    const body =
+      "Worth looking at for early bark beetle detection (two-step canopy + 2 m trunk pheromone scan in a ship-and-return drone box): " +
+      shareUrl;
+    emailBtn.href =
+      "mailto:?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body);
+    emailBtn.addEventListener("click", () => {
+      trackEvent("share_email");
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const shareUrl = getShareUrl();
+      trackEvent("share_copy");
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        if (status) status.textContent = "Share link copied to clipboard.";
+      } catch {
+        if (status) status.textContent = "Share link: " + shareUrl;
+      }
+    });
+  }
+}
+
 function isValidContact(value) {
   const trimmed = value.trim();
   if (!trimmed) return false;
@@ -208,8 +334,13 @@ function isValidContact(value) {
   return emailLike || phoneLike;
 }
 
-function initPilotForm() {
+function initPilotFunnel() {
   const form = document.getElementById("pilot-form");
+  const step1 = document.getElementById("funnel-step-1");
+  const step2 = document.getElementById("funnel-step-2");
+  const progress = document.getElementById("funnel-progress");
+  const nextBtn = document.getElementById("funnel-next-btn");
+  const backBtn = document.getElementById("funnel-back-btn");
   const confirmation = document.getElementById("pilot-confirmation");
   const summaryOutput = document.getElementById("summary-output");
   const mailtoBtn = document.getElementById("mailto-summary-btn");
@@ -217,9 +348,24 @@ function initPilotForm() {
   const resetBtn = document.getElementById("reset-form-btn");
   const copyStatus = document.getElementById("copy-status");
 
-  if (!form || !confirmation || !summaryOutput) return;
+  if (!form || !step1 || !step2 || !confirmation || !summaryOutput) return;
 
-  const fields = [
+  const step1Fields = [
+    {
+      input: document.getElementById("pilot-org"),
+      error: document.getElementById("error-org"),
+      validate: (val) => val.trim().length > 0,
+      message: "Please select your organization type."
+    },
+    {
+      input: document.getElementById("pilot-plan"),
+      error: document.getElementById("error-plan"),
+      validate: (val) => val.trim().length > 0,
+      message: "Please select a preferred rental model."
+    }
+  ];
+
+  const step2Fields = [
     {
       input: document.getElementById("pilot-name"),
       error: document.getElementById("error-name"),
@@ -231,45 +377,76 @@ function initPilotForm() {
       error: document.getElementById("error-contact"),
       validate: isValidContact,
       message: "Enter a valid email address or phone number (at least 6 digits)."
-    },
-    {
-      input: document.getElementById("pilot-org"),
-      error: document.getElementById("error-org"),
-      validate: (val) => val.trim().length > 0,
-      message: "Please select your organization type."
     }
   ];
 
-  fields.forEach(({ input, error, validate }) => {
-    const eventName = input.tagName === "SELECT" ? "change" : "input";
-    input.addEventListener(eventName, () => {
-      if (input.getAttribute("aria-invalid") === "true" && validate(input.value)) {
-        input.setAttribute("aria-invalid", "false");
-        error.textContent = "";
-      }
+  const bindLiveClear = (fields) => {
+    fields.forEach(({ input, error, validate }) => {
+      const eventName = input.tagName === "SELECT" ? "change" : "input";
+      input.addEventListener(eventName, () => {
+        if (input.getAttribute("aria-invalid") === "true" && validate(input.value)) {
+          input.setAttribute("aria-invalid", "false");
+          error.textContent = "";
+        }
+      });
     });
-  });
+  };
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  bindLiveClear(step1Fields);
+  bindLiveClear(step2Fields);
+
+  const validateGroup = (fields) => {
     let valid = true;
-
     fields.forEach(({ input, error, validate, message }) => {
       const ok = validate(input.value);
       input.setAttribute("aria-invalid", String(!ok));
       error.textContent = ok ? "" : message;
       if (!ok) valid = false;
     });
-
     if (!valid) {
       const firstInvalid = fields.find((item) => !item.validate(item.input.value));
       if (firstInvalid) firstInvalid.input.focus();
-      return;
     }
+    return valid;
+  };
 
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      if (!validateGroup(step1Fields)) return;
+      step1.hidden = true;
+      step2.hidden = false;
+      if (progress) progress.textContent = "Step 2 of 2: Contact & stand details";
+      trackEvent("funnel_step_2", {
+        org: document.getElementById("pilot-org").value,
+        plan: document.getElementById("pilot-plan").value
+      });
+      const nameInput = document.getElementById("pilot-name");
+      if (nameInput) nameInput.focus();
+    });
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      step2.hidden = true;
+      step1.hidden = false;
+      if (progress) progress.textContent = "Step 1 of 2: Stand profile & rental fit";
+      const orgInput = document.getElementById("pilot-org");
+      if (orgInput) orgInput.focus();
+    });
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!validateGroup(step2Fields)) return;
+
+    const org = document.getElementById("pilot-org").value.trim();
+    const plan = document.getElementById("pilot-plan").value.trim();
+    const budget = document.getElementById("pilot-budget").value.trim();
+    const priorities = Array.from(form.querySelectorAll('input[name="priorities"]:checked'))
+      .map((cb) => cb.value)
+      .join(", ") || "Standard two-step scan";
     const name = document.getElementById("pilot-name").value.trim();
     const contact = document.getElementById("pilot-contact").value.trim();
-    const org = document.getElementById("pilot-org").value.trim();
     const area = document.getElementById("pilot-area").value.trim() || "Not specified";
     const season = document.getElementById("pilot-season").value.trim() || "Next beetle season";
     const notes = document.getElementById("pilot-notes").value.trim() || "None";
@@ -279,6 +456,9 @@ function initPilotForm() {
       "Name: " + name,
       "Contact: " + contact,
       "Organization: " + org,
+      "Rental Model: " + plan,
+      "Priorities: " + priorities,
+      "Budget Range: " + budget,
       "Approximate Area: " + area,
       "Target Season: " + season,
       "Notes: " + notes
@@ -287,7 +467,7 @@ function initPilotForm() {
     summaryOutput.textContent = summaryText;
 
     if (mailtoBtn) {
-      const subject = "BarkGuard Pilot Box Inquiry - " + org;
+      const subject = "BarkGuard " + plan + " Inquiry - " + org;
       mailtoBtn.href =
         "mailto:pilot@barkguard.de?subject=" +
         encodeURIComponent(subject) +
@@ -295,6 +475,7 @@ function initPilotForm() {
         encodeURIComponent(summaryText);
     }
 
+    trackEvent("pilot_brief_ready", { org, plan });
     form.hidden = true;
     confirmation.hidden = false;
     copyStatus.textContent = "";
@@ -316,8 +497,11 @@ function initPilotForm() {
     resetBtn.addEventListener("click", () => {
       confirmation.hidden = true;
       form.hidden = false;
+      step1.hidden = false;
+      step2.hidden = true;
+      if (progress) progress.textContent = "Step 1 of 2: Stand profile & rental fit";
       copyStatus.textContent = "";
-      document.getElementById("pilot-name").focus();
+      document.getElementById("pilot-org").focus();
     });
   }
 }

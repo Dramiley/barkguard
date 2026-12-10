@@ -153,11 +153,11 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .site-nav a {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--ink-muted);
   text-decoration: none;
@@ -269,6 +269,12 @@ a {
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.94rem;
 }
 
 .btn-primary {
@@ -403,7 +409,7 @@ a {
 
 .mono-tag {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   letter-spacing: 0.04em;
   color: var(--ochre-text);
   font-variant-numeric: tabular-nums;
@@ -512,7 +518,7 @@ section[id] {
 
 .ledger-title {
   font-size: 1.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   color: var(--bg-paper);
 }
 
@@ -748,6 +754,84 @@ section[id] {
   color: var(--ink-light);
 }
 
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.plan-card-featured {
+  background: var(--bg-tint);
+  border-color: var(--green-deep);
+}
+
+.plan-card h3 {
+  font-size: 1.4rem;
+  color: var(--green-deep);
+  margin-bottom: 0.35rem;
+}
+
+.plan-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ochre-text);
+  margin-bottom: 1.15rem;
+}
+
+.plan-features {
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+.plan-features li {
+  margin-bottom: 0.55rem;
+}
+
+.plan-features li:last-child {
+  margin-bottom: 0;
+}
+
+.lead-magnet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-tint);
+}
+
+.lead-magnet-copy {
+  max-width: 62ch;
+}
+
+.lead-magnet-copy h3 {
+  font-size: 1.25rem;
+  color: var(--brown-bark);
+  margin-bottom: 0.3rem;
+}
+
+.lead-magnet-copy p {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
 .table-hint {
   display: none;
   margin-bottom: 0.65rem;
@@ -761,7 +845,7 @@ section[id] {
   padding: 0.85rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--bg-tint);
+  background: var(--bg-paper);
 }
 
 .comparison-table {
@@ -844,6 +928,53 @@ section[id] {
   color: var(--ink-muted);
 }
 
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 860px;
+}
+
+.faq-item {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 1rem 1.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  flex: 0 0 auto;
+  color: var(--green-deep);
+  transition: transform var(--transition);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0.25rem 1.35rem 1.25rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
 .pilot-layout {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -878,11 +1009,42 @@ section[id] {
   font-weight: 600;
 }
 
+.share-box {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-tint);
+}
+
+.share-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .pilot-form-card {
   background: var(--bg-card);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 2rem;
+}
+
+.funnel-progress {
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green-deep);
 }
 
 .form-required-note {
@@ -906,12 +1068,41 @@ section[id] {
   gap: 1rem;
 }
 
-.form-field label {
+.form-field label,
+.form-fieldset legend {
   display: block;
   font-size: 0.95rem;
   font-weight: 500;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   color: var(--ink);
+}
+
+.form-fieldset {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+}
+
+.form-fieldset legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+.check-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 40px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green-deep);
+  flex: 0 0 auto;
 }
 
 .form-field input,
@@ -953,6 +1144,16 @@ section[id] {
   margin-top: 0.25rem;
   font-size: 0.88rem;
   color: var(--error);
+}
+
+.funnel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.funnel-actions .btn-primary {
+  flex: 1 1 220px;
 }
 
 .form-helper-note {
@@ -1061,6 +1262,7 @@ section[id] {
   .diagram-layout,
   .pilot-layout,
   .ops-strip,
+  .plans-grid,
   .footer-inner {
     grid-template-columns: 1fr;
   }
@@ -1173,6 +1375,7 @@ section[id] {
     margin-top: 0.2rem;
     color: var(--ink-muted);
   }
+
   .facts-ledger,
   .steps-grid,
   .audience-grid,
@@ -1242,7 +1445,8 @@ section[id] {
   .diagram-canvas .layer-sky,
   .diagram-canvas .layer-trunk,
   .diagram-canvas .trees-group,
-  .diagram-legend span {
+  .diagram-legend span,
+  .faq-chevron {
     transition: none;
   }
 }
