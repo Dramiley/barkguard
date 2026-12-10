@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarkGuard | Early Bark Beetle Detection for Forestry</title>
+  <meta name="description" content="BarkGuard delivers a ready-to-use ship-and-return drone box with two-step canopy and trunk sensing to detect bark beetle infestations up to two weeks before visible damage.">
+  <meta property="og:title" content="BarkGuard | Early Bark Beetle Detection for Forestry">
+  <meta property="og:description" content="Ship-and-return drone boxes combining aerial canopy scanning with two-meter trunk pheromone sensing for European forestry.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/video-poster.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BarkGuard home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#183526"/>
+          <circle cx="16" cy="16" r="11" stroke="#D4DCD6" stroke-width="1.25" stroke-opacity="0.55"/>
+          <path d="M16 7.5L10.5 16H14L9.5 22.5H22.5L18 16H21.5L16 7.5Z" fill="#FFFFFF"/>
+          <rect x="15" y="22.5" width="2" height="3.5" fill="#9C612B"/>
+        </svg>
+        <span class="brand-name">BarkGuard</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#problem">The Problem</a>
+        <a href="#two-step">Two-Step Scan</a>
+        <a href="#drone-box">Drone Box</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#who-we-serve">Teams</a>
+        <a class="nav-cta" href="#pilot">Pilot Box</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <svg class="topo-backdrop" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-80 120C140 80 310 190 540 165C780 139 950 38 1190 74C1330 95 1420 140 1520 115" stroke="#4E3320" stroke-width="1"/>
+        <path d="M-80 175C165 135 335 245 565 215C810 183 975 95 1215 128C1355 147 1435 190 1520 168" stroke="#4E3320" stroke-width="1"/>
+        <path d="M-80 232C190 192 360 302 595 268C835 233 998 152 1235 184C1375 202 1450 242 1520 220" stroke="#4E3320" stroke-width="1"/>
+        <path d="M-80 294C210 256 385 360 625 322C865 284 1020 212 1255 242C1390 258 1465 294 1520 274" stroke="#4E3320" stroke-width="1"/>
+        <path d="M-80 358C235 322 415 415 658 378C895 342 1045 275 1280 302C1405 316 1478 348 1520 330" stroke="#4E3320" stroke-width="1"/>
+      </svg>
+
+      <div class="container hero-content">
+        <div class="hero-header">
+          <h1 class="hero-title">Detect bark beetle infestations up to two weeks before visible damage.</h1>
+          <div class="hero-intro">
+            <p>
+              BarkGuard dispatches a ready-to-use drone box from Dresden to forest owners, forestry agencies, botanical gardens, and priority tree estates. Sky drones map early canopy stress while two trunk drones per sky unit inspect stems at two meters height for beetle secretions and pheromones.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#pilot">Plan a Pilot Box</a>
+              <a class="btn btn-secondary" href="#two-step">How the System Works</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="film-plate">
+          <div class="video-frame" id="video-frame">
+            <video id="field-film" preload="metadata" playsinline poster="media/video-poster.jpg" aria-label="BarkGuard field film">
+              <!-- Replace media/smoke-video.mp4 with your updated video file to swap the hero film -->
+              <source src="media/smoke-video.mp4" type="video/mp4">
+              Your browser does not support embedded video playback.
+            </video>
+            <button class="video-overlay" id="video-play-btn" type="button" aria-label="Watch field film with audio">
+              <span class="play-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M6 4.5L16 10L6 15.5V4.5Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="play-label">Watch field film (0:39)</span>
+            </button>
+            <p class="video-error" id="video-error" role="status" hidden>
+              Field film playback is unavailable right now. Please check your connection or reload the page.
+            </p>
+          </div>
+          <figcaption class="film-caption">
+            <span>BarkGuard Field Film: Drone box deployment with sky and trunk drones in a 1:2 flight ratio.</span>
+            <span class="mono-tag">Dresden &middot; 0:39</span>
+          </figcaption>
+        </figure>
+
+        <dl class="facts-ledger" aria-label="Key operational figures">
+          <div class="fact-item">
+            <dt>Up to 2 weeks</dt>
+            <dd>Earlier warning before visible canopy damage&nbsp;appears</dd>
+          </div>
+          <div class="fact-item">
+            <dt>2 m trunk height</dt>
+            <dd>Lower drones detect bark beetle secretions and&nbsp;pheromones</dd>
+          </div>
+          <div class="fact-item">
+            <dt>1:2 fleet ratio</dt>
+            <dd>Sky drones paired with two trunk drones per flight&nbsp;unit</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Ship &amp; return</dt>
+            <dd>Ready-to-use box rental without permanent hardware&nbsp;ownership</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="problem">
+      <div class="container">
+        <div class="section-heading">
+          <h2>The Challenge on the Ground</h2>
+        </div>
+
+        <div class="split-layout">
+          <div class="prose-block">
+            <p class="lead">
+              Bark beetle infestations destroy millions of hectares of forest every year and cost European forestry billions of euros in lost timber&nbsp;value.
+            </p>
+            <p>
+              Walking stands by foot takes significant time, physical effort, and staff budget. Ground teams often spot an infestation only after needles discolor or bark begins to peel. By the time damage is visible to the eye, beetles have usually dispersed into neighboring trees, turning a localized check into an emergency&nbsp;harvest.
+            </p>
+          </div>
+
+          <aside class="ledger-card" aria-label="Comparison of discovery timing">
+            <h3 class="ledger-title">Why early action matters</h3>
+            <div class="ledger-row">
+              <span class="ledger-label">Visual foot patrol</span>
+              <p>Damage is spotted once foliage changes color or resin tubes appear, often after spread has&nbsp;begun.</p>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">BarkGuard two-step scan</span>
+              <p>Combines canopy stress signals with two-meter trunk pheromone readings up to two weeks before visible&nbsp;symptoms.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="two-step">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Two-Step Aerial and Trunk Detection</h2>
+        </div>
+
+        <div class="two-step-intro">
+          <p class="lead">
+            Top-down imaging alone misses chemical cues beneath the canopy. BarkGuard pairs high-altitude stress mapping with close-range trunk inspection in a coordinated 1:2 drone&nbsp;setup.
+          </p>
+        </div>
+
+        <div class="diagram-layout">
+          <div class="diagram-panel">
+            <div class="diagram-tabs" role="tablist" aria-label="Detection layer views">
+              <button class="diagram-tab is-active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="diagram-readout" tabindex="0" data-view="overview">Overview</button>
+              <button class="diagram-tab" id="tab-sky" type="button" role="tab" aria-selected="false" aria-controls="diagram-readout" tabindex="-1" data-view="sky">Step 1: Canopy Scan</button>
+              <button class="diagram-tab" id="tab-trunk" type="button" role="tab" aria-selected="false" aria-controls="diagram-readout" tabindex="-1" data-view="trunk">Step 2: Trunk Check at 2 m</button>
+            </div>
+
+            <div class="diagram-canvas" id="forest-diagram" data-mode="overview">
+              <svg viewBox="0 0 760 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forest cross-section showing sky drone scanning treetops and two trunk drones flying at two meters height">
+                <rect width="760" height="400" rx="4" fill="#FFFFFF"/>
+
+                <g class="elevation-ruler" fill="#445149" font-family="IBM Plex Mono, monospace" font-size="14">
+                  <line x1="28" y1="68" x2="28" y2="336" stroke="#D4DCD6" stroke-width="1"/>
+                  <line x1="22" y1="68" x2="34" y2="68" stroke="#445149" stroke-width="1.25"/>
+                  <text x="40" y="73">25+ m</text>
+                  <line x1="22" y1="296" x2="34" y2="296" stroke="#4E3320" stroke-width="1.5"/>
+                  <text x="40" y="301" fill="#4E3320">2.0 m</text>
+                  <line x1="22" y1="336" x2="34" y2="336" stroke="#445149" stroke-width="1.25"/>
+                  <text x="40" y="341">0 m</text>
+                </g>
+
+                <line x1="94" y1="68" x2="736" y2="68" stroke="#D4DCD6" stroke-width="1" stroke-dasharray="3 4"/>
+                <path d="M0 338C150 324 270 344 430 330C570 318 665 334 760 326V400H0V338Z" fill="#F2F5F3"/>
+                <path d="M0 338C150 324 270 344 430 330C570 318 665 334 760 326" stroke="#6B5A4D" stroke-width="1.5"/>
+
+                <g class="trees-group">
+                  <rect x="145" y="190" width="12" height="146" fill="#4E3320"/>
+                  <line x1="149" y1="262" x2="149" y2="332" stroke="#332115" stroke-width="1" stroke-opacity="0.45"/>
+                  <polygon points="151,104 116,178 186,178" fill="#2B503B"/>
+                  <polygon points="151,138 110,218 192,218" fill="#21422F"/>
+                  <polygon points="151,176 104,258 198,258" fill="#183526"/>
+
+                  <ellipse cx="305" cy="148" rx="48" ry="54" fill="#9C612B" fill-opacity="0.12" stroke="#6B3C14" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+                  <rect x="298" y="180" width="14" height="154" fill="#4E3320"/>
+                  <line x1="302" y1="256" x2="302" y2="330" stroke="#332115" stroke-width="1" stroke-opacity="0.5"/>
+                  <line x1="308" y1="264" x2="308" y2="326" stroke="#332115" stroke-width="1" stroke-opacity="0.35"/>
+                  <polygon points="305,92 266,168 344,168" fill="#3B5D44"/>
+                  <polygon points="305,128 258,210 352,210" fill="#294836"/>
+                  <polygon points="305,170 252,254 358,254" fill="#183526"/>
+
+                  <rect x="472" y="186" width="13" height="145" fill="#4E3320"/>
+                  <line x1="476" y1="258" x2="476" y2="328" stroke="#332115" stroke-width="1" stroke-opacity="0.45"/>
+                  <polygon points="478,100 441,176 515,176" fill="#2B503B"/>
+                  <polygon points="478,136 435,216 521,216" fill="#21422F"/>
+                  <polygon points="478,174 430,256 526,256" fill="#183526"/>
+
+                  <rect x="644" y="182" width="14" height="148" fill="#4E3320"/>
+                  <line x1="648" y1="254" x2="648" y2="326" stroke="#332115" stroke-width="1" stroke-opacity="0.45"/>
+                  <polygon points="651,95 614,172 688,172" fill="#2B503B"/>
+                  <polygon points="651,132 606,212 696,212" fill="#21422F"/>
+                  <polygon points="651,170 600,252 702,252" fill="#183526"/>
+                </g>
+
+                <g class="layer-sky">
+                  <path d="M145 68H660" stroke="#183526" stroke-width="1.5" stroke-dasharray="6 5"/>
+                  <polygon points="305,86 268,150 342,150" fill="#183526" fill-opacity="0.14"/>
+                  <g transform="translate(305,68)">
+                    <line x1="-22" y1="0" x2="22" y2="0" stroke="#183526" stroke-width="2.5"/>
+                    <rect x="-10" y="-5" width="20" height="10" rx="2" fill="#183526"/>
+                    <line x1="-26" y1="-6" x2="-12" y2="-6" stroke="#6B3C14" stroke-width="2"/>
+                    <line x1="12" y1="-6" x2="26" y2="-6" stroke="#6B3C14" stroke-width="2"/>
+                    <circle cx="0" cy="7" r="2.5" fill="#6B3C14"/>
+                  </g>
+                </g>
+
+                <g class="layer-trunk">
+                  <line x1="98" y1="296" x2="98" y2="334" stroke="#4E3320" stroke-width="1.5"/>
+                  <line x1="92" y1="296" x2="104" y2="296" stroke="#4E3320" stroke-width="1.5"/>
+                  <line x1="92" y1="334" x2="104" y2="334" stroke="#4E3320" stroke-width="1.5"/>
+
+                  <path d="M170 296H620" stroke="#6B3C14" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+                  <path d="M245 296L294 282V310L245 296Z" fill="#6B3C14" fill-opacity="0.22"/>
+                  <path d="M366 296L316 282V310L366 296Z" fill="#6B3C14" fill-opacity="0.22"/>
+
+                  <g transform="translate(235,296)">
+                    <line x1="-16" y1="0" x2="16" y2="0" stroke="#4E3320" stroke-width="2.2"/>
+                    <rect x="-8" y="-4" width="16" height="8" rx="2" fill="#4E3320"/>
+                    <line x1="-20" y1="-5" x2="-10" y2="-5" stroke="#183526" stroke-width="2"/>
+                    <line x1="10" y1="-5" x2="20" y2="-5" stroke="#183526" stroke-width="2"/>
+                  </g>
+
+                  <g transform="translate(376,296)">
+                    <line x1="-16" y1="0" x2="16" y2="0" stroke="#4E3320" stroke-width="2.2"/>
+                    <rect x="-8" y="-4" width="16" height="8" rx="2" fill="#4E3320"/>
+                    <line x1="-20" y1="-5" x2="-10" y2="-5" stroke="#183526" stroke-width="2"/>
+                    <line x1="10" y1="-5" x2="20" y2="-5" stroke="#183526" stroke-width="2"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="diagram-legend" id="diagram-legend" data-mode="overview">
+              <span data-legend="sky"><strong>Canopy Layer:</strong> Sky drone</span>
+              <span data-legend="trunk"><strong>Trunk Corridor:</strong> 2 trunk drones at 2.0 m</span>
+              <span data-legend="target"><strong>Target:</strong> Flagged spruce stand</span>
+            </div>
+          </div>
+
+          <div class="diagram-readout" id="diagram-readout" role="tabpanel" aria-labelledby="tab-overview" aria-live="polite">
+            <div>
+              <h3 id="readout-title">Two layers working together</h3>
+              <p id="readout-body">
+                Each drone box operates sky and trunk drones in a 1:2 ratio. Aerial mapping locates stressed zones across the canopy so the lower drones inspect suspect trunks directly at two meters&nbsp;height.
+              </p>
+            </div>
+            <dl class="readout-specs">
+              <div>
+                <dt>Fleet ratio</dt>
+                <dd id="spec-ratio">1 sky : 2 trunk</dd>
+              </div>
+              <div>
+                <dt>Primary signal</dt>
+                <dd id="spec-signal">Tree stress, beetle secretions &amp; pheromones</dd>
+              </div>
+              <div>
+                <dt>Lead time</dt>
+                <dd id="spec-lead">Up to 2 weeks before visible damage</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-spruce" id="drone-box">
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <h2>The Ship-and-Return Drone Box</h2>
+        </div>
+
+        <p class="lead lead-light">
+          Instead of selling standalone software or asking forestry teams to purchase expensive hardware outright, BarkGuard delivers a complete field box on flexible rental terms.
+        </p>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Book &amp; Receive</h3>
+            <p>Reserve a box for your stand window. We ship the pre-configured case straight to your forest office, estate, or&nbsp;garden.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Open &amp; Launch</h3>
+            <p>Set the open case on a clearing or trailhead. No permanent hangar, calibration bench, or specialist pilot team&nbsp;required.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Scan &amp; Flag Trees</h3>
+            <p>Sky drones map canopy stress while trunk drones check beetle secretions and pheromones at two meters, logging flagged&nbsp;trees.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">04</span>
+            <h3>Pack &amp; Ship Back</h3>
+            <p>Drones return to their protective slots in the case. Seal the box and send it back on the agreed return&nbsp;schedule.</p>
+          </li>
+        </ol>
+
+        <div class="ops-strip">
+          <div class="ops-block">
+            <h3>Peak Season Readiness</h3>
+            <p>
+              Our fleet is coordinated through planned box rotation, advance seasonal bookings, and clear return windows so units move smoothly without bottlenecks during high beetle&nbsp;activity.
+            </p>
+          </div>
+          <div class="ops-block">
+            <h3>Maintenance &amp; Support Included</h3>
+            <p>
+              Every booking covers routine maintenance, deployment advice, 24/7 AI guidance for field questions, and direct human forestry support whenever&nbsp;needed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="comparison">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Practical Comparison</h2>
+        </div>
+
+        <p class="lead">
+          How the BarkGuard ship-and-return box compares with walking stands by foot, aerial-only surveys, or purchasing your own drone fleet.
+        </p>
+
+        <p class="table-hint">Swipe horizontally to compare all methods.</p>
+
+        <div class="table-wrap" role="region" aria-label="Comparison of forest inspection methods" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Criteria</th>
+                <th scope="col" class="col-highlight">BarkGuard Drone Box</th>
+                <th scope="col">Foot Patrol Inspection</th>
+                <th scope="col">Aerial-Only Scanning</th>
+                <th scope="col">Buying Own Drone Fleet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Detection timing</th>
+                <td class="col-highlight">Up to 2 weeks before visible damage</td>
+                <td>Often once visual signs have spread</td>
+                <td>After canopy stress becomes measurable</td>
+                <td>Depends on sensors and analysis workflow</td>
+              </tr>
+              <tr>
+                <th scope="row">Trunk pheromone sensing (2 m)</th>
+                <td class="col-highlight">Included (2 trunk drones per sky unit)</td>
+                <td>Manual visual bark checks only</td>
+                <td>Not available from above treetops</td>
+                <td>Requires custom low-altitude hardware</td>
+              </tr>
+              <tr>
+                <th scope="row">Physical effort in the woods</th>
+                <td class="col-highlight">Low (open box at clearing, review flags)</td>
+                <td>High physical strain across rough terrain</td>
+                <td>Low, but requires ground follow-up</td>
+                <td>Moderate to high pilot workload</td>
+              </tr>
+              <tr>
+                <th scope="row">Hardware ownership</th>
+                <td class="col-highlight">Flexible rental, zero capital lock-in</td>
+                <td>No drone hardware</td>
+                <td>Service fee or owned aircraft</td>
+                <td>Full upfront purchase cost</td>
+              </tr>
+              <tr>
+                <th scope="row">Maintenance &amp; support</th>
+                <td class="col-highlight">Included, 24/7 AI support &amp; expert help</td>
+                <td>Internal staff scheduling</td>
+                <td>External survey scheduling</td>
+                <td>In-house upkeep, repairs, and training</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="who-we-serve">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Built for Forestry Teams</h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <h3>Private Forest Owners</h3>
+            <p>
+              Protect timber value and family-managed stands without buying expensive equipment. Book a box before peak beetle flight windows and focus felling only where infestations are&nbsp;confirmed.
+            </p>
+          </article>
+          <article class="audience-card">
+            <h3>Government Forestry Agencies</h3>
+            <p>
+              Extend district monitoring capacity during busy seasons. Reduce repetitive patrol hours for foresters while maintaining consistent early-warning records across public&nbsp;districts.
+            </p>
+          </article>
+          <article class="audience-card">
+            <h3>Botanical Gardens</h3>
+            <p>
+              Monitor irreplaceable specimen trees and historic collections with targeted two-meter trunk checks, catching beetle activity early before neighboring parklands are&nbsp;affected.
+            </p>
+          </article>
+          <article class="audience-card">
+            <h3>Priority Tree Estates</h3>
+            <p>
+              Safeguard high-value timber lots, heritage woodlands, and conservation estates through flexible pilot deployments, clear scheduling, and direct specialist&nbsp;advice.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="pilot">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Plan a Pilot Box</h2>
+        </div>
+
+        <div class="pilot-layout">
+          <div class="pilot-copy">
+            <p class="lead">
+              If you manage forests at risk or priority tree estates and want to test a drone box before the next beetle season, let us plan a pilot deployment together.
+            </p>
+            <p>
+              In a short pilot conversation, we review your stand profile, define a suitable booking and return window, and prepare a ready-to-use 1:2 box configuration tailored to your site.
+            </p>
+            <ul class="pilot-checklist">
+              <li>Flexible rental and booking windows aligned to beetle flight&nbsp;periods</li>
+              <li>Pre-configured box shipped directly to your site and returned after scanning</li>
+              <li>24/7 AI guidance and human forestry support throughout the pilot</li>
+            </ul>
+            <p class="pilot-desk">Direct forestry desk: <a href="mailto:pilot@barkguard.de">pilot@barkguard.de</a><span class="desk-sep" aria-hidden="true"> &middot; </span><span class="desk-loc">Dresden, Germany</span></p>
+          </div>
+
+          <div class="pilot-form-card">
+            <form id="pilot-form" novalidate>
+              <p class="form-required-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+              <div class="form-field">
+                <label for="pilot-name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input id="pilot-name" name="name" type="text" autocomplete="name" aria-describedby="error-name" required>
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="pilot-contact">Email or phone number <span class="req" aria-hidden="true">*</span></label>
+                <input id="pilot-contact" name="contact" type="text" aria-describedby="error-contact" required>
+                <span class="field-error" id="error-contact" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="pilot-org">Organization type <span class="req" aria-hidden="true">*</span></label>
+                <select id="pilot-org" name="organization" aria-describedby="error-org" required>
+                  <option value="">Select an organization type</option>
+                  <option value="Private forest owner">Private forest owner</option>
+                  <option value="Government forestry agency">Government forestry agency</option>
+                  <option value="Botanical garden">Botanical garden</option>
+                  <option value="Priority tree estate">Priority tree estate</option>
+                </select>
+                <span class="field-error" id="error-org" aria-live="polite"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pilot-area">Approximate area (hectares)</label>
+                  <input id="pilot-area" name="area" type="text" placeholder="e.g. 120 ha">
+                </div>
+                <div class="form-field">
+                  <label for="pilot-season">Target season</label>
+                  <input id="pilot-season" name="season" type="text" placeholder="e.g. Spring 2027">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="pilot-notes">Notes on tree species or risk areas</label>
+                <textarea id="pilot-notes" name="notes" rows="3" placeholder="Spruce stands, recent windthrow, accessibility notes"></textarea>
+              </div>
+
+              <button class="btn btn-primary btn-full" type="submit">Prepare Pilot Inquiry</button>
+              <p class="form-helper-note">Creates a pre-filled brief you can send via email to pilot@barkguard.de or copy for your&nbsp;records.</p>
+            </form>
+
+            <div class="pilot-confirmation" id="pilot-confirmation" tabindex="-1" hidden aria-live="polite">
+              <h3>Thank you. Your pilot brief is ready.</h3>
+              <p>
+                Send your brief directly via email to our forestry operations team, or copy the summary below for your records. We respond within one business&nbsp;day.
+              </p>
+              <pre class="summary-box" id="summary-output"></pre>
+              <div class="confirm-actions">
+                <a class="btn btn-primary" id="mailto-summary-btn" href="mailto:pilot@barkguard.de">Send via Email</a>
+                <button class="btn btn-secondary" id="copy-summary-btn" type="button">Copy Summary</button>
+                <button class="btn btn-ghost" id="reset-form-btn" type="button">Edit Details</button>
+              </div>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand brand-footer">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#183526"/>
+            <circle cx="16" cy="16" r="11" stroke="#D4DCD6" stroke-width="1.25" stroke-opacity="0.55"/>
+            <path d="M16 7.5L10.5 16H14L9.5 22.5H22.5L18 16H21.5L16 7.5Z" fill="#FFFFFF"/>
+            <rect x="15" y="22.5" width="2" height="3.5" fill="#9C612B"/>
+          </svg>
+          <span class="brand-name">BarkGuard</span>
+        </div>
+        <p class="footer-desc">
+          Early bark beetle detection for European forestry. Ship-and-return drone systems engineered and dispatched from&nbsp;Dresden.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#problem">The Problem</a>
+        <a href="#two-step">Two-Step Scan</a>
+        <a href="#drone-box">Drone Box</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#who-we-serve">Forestry Teams</a>
+        <a href="#pilot">Pilot Box</a>
+      </nav>
+
+      <div class="footer-meta">
+        <a href="mailto:pilot@barkguard.de">pilot@barkguard.de</a>
+        <span>Dresden, Germany</span>
+        <span>&copy; 2026 BarkGuard</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
